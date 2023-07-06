@@ -1,5 +1,6 @@
 package com.garden.xxljob.executor;
 
+import com.garden.xxljob.executor.config.XxlJobConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

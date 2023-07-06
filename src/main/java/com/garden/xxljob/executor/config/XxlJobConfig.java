@@ -1,11 +1,13 @@
-package com.garden.xxljob.executor;
+package com.garden.xxljob.executor.config;
 
+import com.garden.xxljob.executor.jobhandler.StartXxlJob;
 import com.xxl.job.core.executor.impl.XxlJobSimpleExecutor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.Properties;
 
 public class XxlJobConfig {
@@ -29,7 +31,6 @@ public class XxlJobConfig {
         // TODO 从环境变量取值 若为空则取默认值
         // load executor prop
         Properties xxlJobProp = loadProperties("xxl-job-executor.properties");
-
         // init executor
         xxlJobExecutor = new XxlJobSimpleExecutor();
         xxlJobExecutor.setAdminAddresses(xxlJobProp.getProperty("xxl.job.admin.addresses"));
@@ -40,6 +41,8 @@ public class XxlJobConfig {
         xxlJobExecutor.setPort(Integer.valueOf(xxlJobProp.getProperty("xxl.job.executor.port")));
         xxlJobExecutor.setLogPath(xxlJobProp.getProperty("xxl.job.executor.logpath"));
         xxlJobExecutor.setLogRetentionDays(Integer.valueOf(xxlJobProp.getProperty("xxl.job.executor.logretentiondays")));
+        // registry job bean
+        xxlJobExecutor.setXxlJobBeanList(Arrays.<Object>asList(new StartXxlJob()));
         // start executor
         try {
             xxlJobExecutor.start();
