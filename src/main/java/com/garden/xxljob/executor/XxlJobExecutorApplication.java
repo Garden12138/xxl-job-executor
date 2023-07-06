@@ -1,13 +1,36 @@
 package com.garden.xxljob.executor;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-@SpringBootApplication
+import java.util.concurrent.TimeUnit;
+
+
 public class XxlJobExecutorApplication {
 
+    private static Logger logger = LoggerFactory.getLogger(XxlJobConfig.class);
+
     public static void main(String[] args) {
-        SpringApplication.run(XxlJobExecutorApplication.class, args);
+
+        try {
+            // start
+            XxlJobConfig.getInstance().initXxlJobExecutor();
+
+            // Blocks until interrupted
+            while (true) {
+                try {
+                    TimeUnit.HOURS.sleep(1);
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        } finally {
+            // destroy
+            XxlJobConfig.getInstance().destroyXxlJobExecutor();
+        }
+
     }
 
 }
