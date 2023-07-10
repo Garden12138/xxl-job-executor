@@ -33,38 +33,52 @@
         </dependency>
 
         <!-- xxl-job-core -->
+<!--        <dependency>-->
+<!--            <groupId>com.xuxueli</groupId>-->
+<!--            <artifactId>xxl-job-core</artifactId>-->
+<!--            <version>${xxl-job.version}</version>-->
+<!--        </dependency>-->
+
         <dependency>
-            <groupId>com.xuxueli</groupId>
+            <groupId>com.garden</groupId>
             <artifactId>xxl-job-core</artifactId>
             <version>${xxl-job.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/xxl-job-core-2.4.0.jar</systemPath>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.garden.xxljob.executor.XxlJobExecutorApplication</mainClass>
+                        </manifest>
+                        <manifestEntries>
+                            <Class-Path>.</Class-Path>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
                 <executions>
                     <execution>
+                        <id>make-assembly</id>
                         <phase>package</phase>
                         <goals>
                             <goal>single</goal>
                         </goals>
+                        <!-- 增加配置 -->
                         <configuration>
-                            <archive>
-                                <manifest>
-                                    <mainClass>
-                                        com.garden.xxljob.executor.XxlJobExecutorApplication
-                                    </mainClass>
-                                </manifest>
-                            </archive>
-                            <descriptorRefs>
-                                <descriptorRef>jar-with-dependencies</descriptorRef>
-                            </descriptorRefs>
+                            <!-- assembly.xml文件路径 -->
+                            <descriptors>
+                                <descriptor>${project.basedir}/assembly.xml</descriptor>
+                            </descriptors>
                         </configuration>
                     </execution>
                 </executions>
+
             </plugin>
         </plugins>
     </build>
