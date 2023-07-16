@@ -15,7 +15,6 @@ public class XxlJobExecutorApplication {
 
         try {
             // start
-            // TODO 需解决启动时未初始化执行器信息问题
             XxlJobConfig.getInstance().initXxlJobExecutor();
 
             // Blocks until interrupted
