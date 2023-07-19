@@ -15,7 +15,7 @@ public class XxlJobExecutorApplication {
 
         try {
             // start
-            XxlJobConfig.getInstance().initXxlJobExecutor();
+            XxlJobConfig.getInstance().initXxlJobExecutor(args);
 
             // Blocks until interrupted
             while (true) {

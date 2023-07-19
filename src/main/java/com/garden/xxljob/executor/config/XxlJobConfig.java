@@ -4,7 +4,6 @@ import com.garden.xxljob.executor.jobhandler.StartXxlJob;
 import com.xxl.job.core.executor.impl.XxlJobSimpleExecutor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Arrays;
@@ -26,21 +25,22 @@ public class XxlJobConfig {
     /**
      * init
      */
-    public void initXxlJobExecutor() {
+    public void initXxlJobExecutor(String[] args) {
 
-        // TODO 从环境变量取值 若为空则取默认值
-        // load executor prop
-        Properties xxlJobProp = loadProperties("xxl-job-executor.properties");
+        // load executor prop from args
+        Properties propFromArgs = loadArgs(args);
+        // load executor prop from properties
+        Properties propFromProperties = loadProperties("xxl-job-executor.properties");
         // init executor
         xxlJobExecutor = new XxlJobSimpleExecutor();
-        xxlJobExecutor.setAdminAddresses(xxlJobProp.getProperty("xxl.job.admin.addresses"));
-        xxlJobExecutor.setAccessToken(xxlJobProp.getProperty("xxl.job.accessToken"));
-        xxlJobExecutor.setAppname(xxlJobProp.getProperty("xxl.job.executor.appname"));
-        xxlJobExecutor.setAddress(xxlJobProp.getProperty("xxl.job.executor.address"));
-        xxlJobExecutor.setIp(xxlJobProp.getProperty("xxl.job.executor.ip"));
-        xxlJobExecutor.setPort(Integer.valueOf(xxlJobProp.getProperty("xxl.job.executor.port")));
-        xxlJobExecutor.setLogPath(xxlJobProp.getProperty("xxl.job.executor.logpath"));
-        xxlJobExecutor.setLogRetentionDays(Integer.valueOf(xxlJobProp.getProperty("xxl.job.executor.logretentiondays")));
+        xxlJobExecutor.setAdminAddresses(null == propFromArgs.getProperty("xxl.job.admin.addresses") ? propFromProperties.getProperty("xxl.job.admin.addresses") : propFromArgs.getProperty("xxl.job.admin.addresses"));
+        xxlJobExecutor.setAccessToken(null == propFromArgs.getProperty("xxl.job.accessToken") ? propFromProperties.getProperty("xxl.job.accessToken") : propFromArgs.getProperty("xxl.job.accessToken") );
+        xxlJobExecutor.setAppname(null == propFromArgs.getProperty("xxl.job.executor.appname") ? propFromProperties.getProperty("xxl.job.executor.appname") : propFromArgs.getProperty("xxl.job.executor.appname"));
+        xxlJobExecutor.setAddress(null == propFromArgs.getProperty("xxl.job.executor.address") ? propFromProperties.getProperty("xxl.job.executor.address") : propFromArgs.getProperty("xxl.job.executor.address"));
+        xxlJobExecutor.setIp(null == propFromArgs.getProperty("xxl.job.executor.ip") ? propFromProperties.getProperty("xxl.job.executor.ip") : propFromArgs.getProperty("xxl.job.executor.ip"));
+        xxlJobExecutor.setPort(null == propFromArgs.getProperty("xxl.job.executor.port") ? Integer.valueOf(propFromProperties.getProperty("xxl.job.executor.port")) : Integer.valueOf(propFromArgs.getProperty("xxl.job.executor.port")));
+        xxlJobExecutor.setLogPath(null == propFromArgs.getProperty("xxl.job.executor.logpath") ? propFromProperties.getProperty("xxl.job.executor.logpath") : propFromArgs.getProperty("xxl.job.executor.logpath"));
+        xxlJobExecutor.setLogRetentionDays(null == propFromArgs.getProperty("xxl.job.executor.logretentiondays") ? Integer.valueOf(propFromProperties.getProperty("xxl.job.executor.logretentiondays")) : Integer.valueOf(propFromArgs.getProperty("xxl.job.executor.logretentiondays")));
         // registry job bean
         xxlJobExecutor.setXxlJobBeanList(Arrays.<Object>asList(new StartXxlJob()));
         // start executor
@@ -86,4 +86,15 @@ public class XxlJobConfig {
         }
         return null;
     }
+
+    public static Properties loadArgs(String[] args) {
+        Properties prop = new Properties();
+        for (String arg : args) {
+            int eqIndex = arg.indexOf("=");
+            prop.setProperty(arg.substring(0, eqIndex), arg.substring(eqIndex + 1));
+            logger.info(prop.toString());
+        }
+        return prop;
+    }
+
 }
