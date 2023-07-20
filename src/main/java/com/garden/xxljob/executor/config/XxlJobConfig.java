@@ -92,8 +92,8 @@ public class XxlJobConfig {
         for (String arg : args) {
             int eqIndex = arg.indexOf("=");
             prop.setProperty(arg.substring(0, eqIndex), arg.substring(eqIndex + 1));
-            logger.info(prop.toString());
         }
+        logger.info(prop.toString());
         return prop;
     }
 
