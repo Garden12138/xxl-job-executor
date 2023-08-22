@@ -1,6 +1,6 @@
 package com.garden.xxljob.executor.config;
 
-import com.garden.xxljob.executor.jobhandler.StartXxlJob;
+import com.garden.xxljob.executor.jobhandler.SampleXxlJob;
 import com.xxl.job.core.executor.impl.XxlJobSimpleExecutor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,7 +42,7 @@ public class XxlJobConfig {
         xxlJobExecutor.setLogPath(null == propFromArgs.getProperty("xxl.job.executor.logpath") ? propFromProperties.getProperty("xxl.job.executor.logpath") : propFromArgs.getProperty("xxl.job.executor.logpath"));
         xxlJobExecutor.setLogRetentionDays(null == propFromArgs.getProperty("xxl.job.executor.logretentiondays") ? Integer.valueOf(propFromProperties.getProperty("xxl.job.executor.logretentiondays")) : Integer.valueOf(propFromArgs.getProperty("xxl.job.executor.logretentiondays")));
         // registry job bean
-        xxlJobExecutor.setXxlJobBeanList(Arrays.<Object>asList(new StartXxlJob()));
+        xxlJobExecutor.setXxlJobBeanList(Arrays.<Object>asList(new SampleXxlJob()));
         // start executor
         try {
             xxlJobExecutor.start();
